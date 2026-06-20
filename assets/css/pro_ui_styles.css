@@ -1,0 +1,21 @@
+.nav-sidebar .nav-link {
+    border-radius: 8px;
+    margin: 3px 10px;
+    transition: 0.2s;
+}
+
+.nav-sidebar .nav-link:hover {
+    background: #00c6ff !important;
+    color: #fff !important;
+}
+
+.nav-sidebar .nav-link.active {
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    color: white !important;
+    box-shadow: 0 0 10px rgba(0,198,255,0.4);
+}
+
+.brand-link {
+    font-weight: bold;
+    text-align: center;
+}
