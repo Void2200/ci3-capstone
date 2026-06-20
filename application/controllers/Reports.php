@@ -25,10 +25,7 @@ class Reports extends MY_Controller {
         $data['sales'] =
             $this->Reports_model->dailySales();
 
-        $this->load->view(
-            'reports/daily_sales',
-            $data
-        );
+        $this->render('reports/daily_sales', $data);
     }
 
     public function inventory_report()
@@ -36,10 +33,7 @@ class Reports extends MY_Controller {
         $data['inventory'] =
             $this->Reports_model->inventoryReport();
 
-        $this->load->view(
-            'reports/inventory_report',
-            $data
-        );
+        $this->render('reports/inventory_report', $data);
     }
 
     public function low_stock()
@@ -47,9 +41,14 @@ class Reports extends MY_Controller {
         $data['products'] =
             $this->Reports_model->lowStock();
 
-        $this->load->view(
-            'reports/low_stock',
-            $data
-        );
+        $this->render('reports/low_stock', $data);
+    }
+
+    public function shift_report()
+    {
+        $data['shifts'] =
+            $this->Reports_model->shiftReport();
+
+        $this->render('reports/shift_report', $data);
     }
 }

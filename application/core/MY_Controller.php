@@ -9,13 +9,7 @@ class MY_Controller extends CI_Controller {
         $this->load->view('templates/navbar');
         $this->load->view('templates/sidebar');
 
-        echo '<div class="content-wrapper">';
-        echo '<section class="content">';
-
         $this->load->view($view, $data);
-
-        echo '</section>';
-        echo '</div>';
 
         $this->load->view('templates/footer');
     }

@@ -58,7 +58,7 @@ class Products extends MY_Controller {
         $data['categories'] = $this->Product_model->getCategories();
         $data['suppliers'] = $this->Product_model->getSuppliers();
 
-        $this->load->view('products/create',$data);
+        $this->render('products/create',$data);
     }
 
     public function edit($id)
@@ -85,7 +85,7 @@ class Products extends MY_Controller {
         $data['categories'] = $this->Product_model->getCategories();
         $data['suppliers'] = $this->Product_model->getSuppliers();
 
-        $this->load->view('products/edit',$data);
+        $this->render('products/edit',$data);
     }
 
     public function delete($id)

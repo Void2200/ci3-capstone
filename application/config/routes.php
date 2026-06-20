@@ -91,3 +91,4 @@ $route['reports'] = 'reports/index';
 $route['reports/daily_sales'] = 'reports/daily_sales';
 $route['reports/inventory_report'] = 'reports/inventory_report';
 $route['reports/low_stock'] = 'reports/low_stock';
+$route['reports/shift_report'] = 'reports/shift_report';

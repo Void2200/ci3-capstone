@@ -38,13 +38,13 @@ body {
     );
 }
 
-.content-wrapper {
-    margin-top: 0 !important;
-    padding-top: 6px !important;
-    font-size: 14px;
-    min-height: calc(100vh - 56px) !important;
-    margin-left: 250px !important;
-    transition: margin-left .3s ease;
+//.content-wrapper {
+    //margin-top: 0 !important;
+    //padding-top: 6px !important;
+    //font-size: 14px;
+   // min-height: calc(100vh - 56px) !important;
+    //margin-left: 250px !important;
+    //transition: margin-left .3s ease;
 }
 
 body.sidebar-collapse .content-wrapper {
@@ -58,6 +58,12 @@ body.sidebar-collapse .content-wrapper {
 
 body.sidebar-collapse .main-sidebar {
     width: 80px !important;
+}
+
+body.sidebar-collapse .main-sidebar .brand-text,
+body.sidebar-collapse .main-sidebar .nav-link p,
+body.sidebar-collapse .main-sidebar .nav-header {
+    display: none !important;
 }
 
 .main-footer {
@@ -80,6 +86,16 @@ body.sidebar-collapse .main-footer {
 
 .main-header {
     position: relative;
+}
+
+.toggle-btn {
+    background: none;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 6px 10px;
+    color: #111827;
 }
 
 .card-title,
@@ -114,5 +130,5 @@ body.sidebar-collapse .main-footer {
 
 </head>
 
-<body class="hold-transition layout-fixed">
+<body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
