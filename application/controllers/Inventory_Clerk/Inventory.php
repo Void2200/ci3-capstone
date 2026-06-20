@@ -16,13 +16,13 @@ class Inventory extends MY_Controller {
 
     public function index()
     {
-        $data['products'] = $this->Inventory_model->get_all_products();
-        $this->load->view('inventory/index', $data);
+        $data['products'] = $this->Inventory_model->getProducts();
+        $this->render('inventory_clerk/inventory/index', $data);
     }
 
     public function create()
     {
-        $this->load->view('inventory/create');
+        $this->render('inventory_clerk/inventory/create');
     }
 
     public function store()
@@ -41,7 +41,7 @@ class Inventory extends MY_Controller {
     public function edit($id)
     {
         $data['product'] = $this->Inventory_model->get_product($id);
-        $this->load->view('inventory/edit', $data);
+        $this->render('inventory_clerk/inventory/edit', $data);
     }
 
     public function update($id)
@@ -54,12 +54,12 @@ class Inventory extends MY_Controller {
         ];
 
         $this->Inventory_model->update_product($id, $data);
-        redirect('inventory');
+        redirect('inventory_clerk/inventory');
     }
 
     public function delete($id)
     {
         $this->Inventory_model->delete_product($id);
-        redirect('inventory');
+        redirect('inventory_clerk/inventory');
     }
 }

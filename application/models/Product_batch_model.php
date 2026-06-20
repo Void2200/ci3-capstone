@@ -30,6 +30,15 @@ class Product_batch_model extends CI_Model {
             ->row();
     }
 
+    public function getByProductAndBatch($product_id, $batch_number)
+    {
+        return $this->db
+            ->where('product_id', $product_id)
+            ->where('batch_number', $batch_number)
+            ->get($this->table)
+            ->row();
+    }
+
     public function insert($data)
     {
         return $this->db->insert($this->table,$data);

@@ -46,8 +46,10 @@ class Auth extends CI_Controller {
 
             if ($user_role == 'admin') {
                 redirect('dashboard');
-            } elseif ($user_role == 'clerk') {
-                redirect('inventory');
+            } elseif (strpos($user_role, 'clerk') !== false) {
+                redirect('inventory_clerk/inventory');
+            } elseif (strpos($user_role, 'cashier') !== false) {
+                redirect('pos');
             } else {
                 redirect('dashboard');
             }

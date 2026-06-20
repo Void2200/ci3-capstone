@@ -16,6 +16,13 @@
                 <?= $this->session->userdata('fullname') ?: 'User' ?>
             </a>
         </li>
+        <?php if ($this->session->userdata('role') == 'admin'): ?>
+        <li class="nav-item">
+            <a href="<?= site_url('users') ?>" class="btn btn-outline-primary btn-sm nav-link text-dark mr-2">
+                <i class="fas fa-users-cog"></i> Manage Users
+            </a>
+        </li>
+        <?php endif; ?>
         <li class="nav-item">
             <a href="<?= site_url('auth/logout') ?>" class="btn btn-danger btn-sm nav-link text-white">
                 <i class="fas fa-sign-out-alt"></i> Logout

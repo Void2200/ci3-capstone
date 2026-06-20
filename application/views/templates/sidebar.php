@@ -22,6 +22,7 @@
             <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview">
 
                 <!-- DASHBOARD -->
+                <?php if ($this->session->userdata('role') == 'admin'): ?>
                 <li class="nav-item">
                     <a href="<?= site_url('dashboard') ?>"
                        class="nav-link <?= ($active == 'dashboard') ? 'active' : '' ?>"
@@ -30,10 +31,12 @@
                         <p>Dashboard</p>
                     </a>
                 </li>
+                <?php endif; ?>
 
-                <!-- MASTER DATA (ADMIN ONLY) -->
-                <?php if ($this->session->userdata('role') == 'admin'): ?>
+                <!-- MASTER DATA -->
+                <?php if (in_array($this->session->userdata('role'), ['admin','clerk'])): ?>
                 <li class="nav-header">MASTER DATA</li>
+                <?php if ($this->session->userdata('role') == 'admin'): ?>
                 <li class="nav-item">
                     <a href="<?= site_url('categories') ?>"
                        class="nav-link <?= ($active == 'categories') ? 'active' : '' ?>">
@@ -48,6 +51,7 @@
                         <p>Suppliers</p>
                     </a>
                 </li>
+                <?php endif; ?>
                 <li class="nav-item">
                     <a href="<?= site_url('products') ?>"
                        class="nav-link <?= ($active == 'products') ? 'active' : '' ?>">
@@ -55,13 +59,22 @@
                         <p>Products</p>
                     </a>
                 </li>
+                <?php if ($this->session->userdata('role') == 'admin'): ?>
+                <li class="nav-item">
+                    <a href="<?= site_url('users') ?>"
+                       class="nav-link <?= ($active == 'users') ? 'active' : '' ?>">
+                        <i class="nav-icon fas fa-users"></i>
+                        <p>Users</p>
+                    </a>
+                </li>
+                <?php endif; ?>
                 <?php endif; ?>
 
                 <!-- INVENTORY -->
                 <li class="nav-header">INVENTORY</li>
                 <li class="nav-item">
-                    <a href="<?= site_url('inventory') ?>"
-                       class="nav-link <?= ($active == 'inventory') ? 'active' : '' ?>">
+                    <a href="<?= site_url($this->session->userdata('role') == 'clerk' ? 'inventory_clerk/inventory' : 'inventory') ?>"
+                       class="nav-link <?= ($active == 'inventory' || $active == 'inventory_clerk') ? 'active' : '' ?>">
                         <i class="nav-icon fas fa-boxes"></i>
                         <p>Inventory</p>
                     </a>
@@ -84,6 +97,7 @@
                 </li>
                 <?php endif; ?>
 
+                <?php if ($this->session->userdata('role') == 'admin'): ?>
                 <!-- POS -->
                 <li class="nav-header">POS</li>
                 <li class="nav-item">
@@ -95,6 +109,7 @@
                 </li>
 
                 <!-- REPORTS -->
+                <?php endif; ?>
                 <?php if ($this->session->userdata('role') == 'admin'): ?>
                 <li class="nav-header">REPORTS</li>
                 <li class="nav-item">
